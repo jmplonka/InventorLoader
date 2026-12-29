@@ -635,10 +635,11 @@ def _createSurfaceSphere(center, radius, pole, sense):
 	try:
 		sphere = _spheres[key]
 	except:
-		sphere = SPHERICAL_SURFACE('', None, radius)
+		sphere = SPHERICAL_SURFACE('', None, math.fabs(radius))
 		ref = _calculateRef(pole)
 		sphere.placement = _createAxis2Placement3D('', center, 'Origin', pole, 'center_axis', ref, 'ref_axis')
 		_spheres[key] = sphere
+	if (radius < 0.0): return sphere, (sense != 'forward')
 	return sphere, (sense == 'forward')
 
 def _createSurfaceBS(acisSurface, sense):
